@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENFFZ PAINEL | FREE FIRE</title>
+
+<style>
+body{
+    margin:0;
+    background:#0b0014;
+    font-family:Arial;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Painel principal */
+.panel{
+    width:400px;
+    background:#050008;
+    border:3px solid #a100ff;
+    border-radius:10px;
+    box-shadow:0 0 25px #a100ff;
+}
+
+/* Topo */
+.header{
+    background:#8f00ff;
+    padding:12px;
+    text-align:center;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* Conteúdo */
+.content{
+    padding:15px;
+}
+
+/* Opções */
+.option{
+    margin-bottom:15px;
+}
+
+.option label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:5px;
+}
+
+input[type=range]{
+    width:100%;
+}
+
+button{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    background:#a100ff;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#c300ff;
+}
+
+/* Círculo FOV */
+#circle{
+    position:absolute;
+    border:2px solid #ff00ff;
+    border-radius:50%;
+    display:none;
+    pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<div id="circle"></div>
+
+<div class="panel">
+<div class="header">
+ENFFZ PAINEL | FREE FIRE
+</div>
+
+<div class="content"> <!-- ABRIR JOGO -->
+<div class="option">
+<button onclick="abrirJogo()">🎮 Abrir o Jogo</button>
+</div>
+
+<!-- AIMBOT -->
+<div class="option">
+<label>Aimbot <span id="aimbotValue">0</span></label>
+<input type="range" min="0" max="100" value="0" id="aimbot">
+<button onclick="ativar('Aimbot')">Ativar</button>
+</div>
+
+<!-- AIMLOCK -->
+<div class="option">
+<label>Aimlock <span id="aimlockValue">0</span></label>
+<input type="range" min="0" max="100" value="0" id="aimlock">
+<button onclick="ativar('Aimlock')">Ativar</button>
+</div>
+
+<!-- NO RECOIL -->
+<div class="option">
+<label>No Recoil <span id="recoilValue">0</span></label>
+<input type="range" min="0" max="100" value="0" id="recoil">
+<button onclick="ativar('No Recoil')">Ativar</button>
+</div>
+
+<!-- AIM FOV -->
+<div class="option">
+<label>AimFOV <span id="fovValue">0</span></label>
+<input type="range" min="0" max="100" value="0" id="fov">
+<button onclick="ativar('AimFOV')">Ativar</button>
+</div>
+
+<!-- ESP -->
+<div class="option">
+<label>ESP <span id="espValue">0</span></label>
+<input type="range" min="0" max="360" value="0" id="esp">
+<button onclick="ativarESP()">Ativar ESP</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+// Atualizar números
+function bindSlider(id,valueId){
+    const slider=document.getElementById(id);
+    const value=document.getElementById(valueId);
+    slider.oninput=()=>value.innerText=slider.value;
+}
+
+bindSlider("aimbot","aimbotValue");
+bindSlider("aimlock","aimlockValue");
+bindSlider("recoil","recoilValue");
+bindSlider("fov","fovValue");
+bindSlider("esp","espValue");
+
+// Botões
+function ativar(nome){
+    alert(nome + " ativado!");
+}
+
+// ESP círculo
+const espSlider=document.getElementById("esp");
+const circle=document.getElementById("circle");
+
+function ativarESP(){
+    circle.style.display="block";
+    atualizarCirculo();
+}
+
+function atualizarCirculo(){
+    const size=espSlider.value;
+    circle.style.width=size+"px";
+    circle.style.height=size+"px";
+    circle.style.top=(window.innerHeight/2-size/2)+"px";
+    circle.style.left=(window.innerWidth/2-size/2)+"px";
+}
+
+espSlider.oninput=atualizarCirculo;
+
+</script> <script>
+
+function abrirJogo(){
+    // tenta abrir link oficial
+    window.location.href = "https://apps.apple.com/br/app/free-fire-x-jujutsu-kaisen/id1300146617";
+
+    // após 3 segundos redireciona para App Store se não abrir
+    setTimeout(function(){
+        window.location.href = "https://apps.apple.com/app/id1300146617";
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
